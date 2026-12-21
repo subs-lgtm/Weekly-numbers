@@ -1,10 +1,7 @@
 /**
- * Firebase client — reuses the same abm-agent GCP project.
- * Firestore for weekly_metrics data with real-time listeners.
- * Auth via Firebase Google sign-in.
+ * Firebase client — AUTH ONLY now. Data moved to Neon on 21 Dec 2026 (see src/lib/store-client.ts); this file goes away with Firebase sign-in.
  */
 import { initializeApp, getApps, type FirebaseApp } from 'firebase/app'
-import { getFirestore, type Firestore } from 'firebase/firestore'
 import { getAuth, type Auth } from 'firebase/auth'
 
 const firebaseConfig = {
@@ -17,7 +14,6 @@ const firebaseConfig = {
 }
 
 let app: FirebaseApp
-let db: Firestore
 let auth: Auth
 
 export function getFirebaseApp(): FirebaseApp {
@@ -25,13 +21,6 @@ export function getFirebaseApp(): FirebaseApp {
     app = getApps().length > 0 ? getApps()[0] : initializeApp(firebaseConfig)
   }
   return app
-}
-
-export function getDb(): Firestore {
-  if (!db) {
-    db = getFirestore(getFirebaseApp())
-  }
-  return db
 }
 
 export function getFirebaseAuth(): Auth {

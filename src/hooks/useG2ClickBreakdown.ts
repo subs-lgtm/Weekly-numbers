@@ -1,8 +1,8 @@
 'use client'
 
 import { useEffect, useState, useRef, useCallback } from 'react'
-import { doc, onSnapshot, setDoc, serverTimestamp, type Unsubscribe } from 'firebase/firestore'
-import { getDb } from '@/lib/firebase'
+import { doc, onSnapshot, setDoc, serverTimestamp, type Unsubscribe } from '@/lib/store-client'
+import { getDb } from '@/lib/store-client'
 
 export type ClickItem = { label: string; count: number }
 export type ClickList = { items: ClickItem[]; updatedBy?: string; updatedAt?: string | null }

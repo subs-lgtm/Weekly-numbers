@@ -1,8 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { doc, onSnapshot } from 'firebase/firestore'
-import { getDb } from '@/lib/firebase'
+import { doc, onSnapshot } from '@/lib/store-client'
+import { getDb } from '@/lib/store-client'
 
 export type IntentJourney = { organization: string; country: string; from: string; to: string; timeBetween: string }
 export type NamedCount = { name: string; count: number }

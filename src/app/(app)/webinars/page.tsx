@@ -9,8 +9,8 @@ import { TaskTextBoxes } from '@/components/shared/TaskTextBoxes'
 import { useWeek } from '@/lib/week-context'
 import { Video, Users, UserCheck, Percent, Plus, Trash2, Calendar, Eye, Mic, DollarSign } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { collection, onSnapshot, addDoc, deleteDoc, updateDoc, doc, serverTimestamp } from 'firebase/firestore'
-import { getDb } from '@/lib/firebase'
+import { collection, onSnapshot, addDoc, deleteDoc, updateDoc, doc, serverTimestamp } from '@/lib/store-client'
+import { getDb } from '@/lib/store-client'
 
 function SpeakersTags({ speakers, onUpdate }: { speakers: string; onUpdate: (val: string) => void }) {
   const [adding, setAdding] = useState(false)

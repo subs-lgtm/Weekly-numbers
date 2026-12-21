@@ -6,8 +6,8 @@ import { useDeleteRequests } from '@/hooks/useDeleteRequests'
 import { Loader2, CheckCircle2, XCircle, Zap, Target } from 'lucide-react'
 import { toast } from 'sonner'
 import { useState, useEffect } from 'react'
-import { getDb } from '@/lib/firebase'
-import { doc, getDoc, setDoc } from 'firebase/firestore'
+import { getDb } from '@/lib/store-client'
+import { doc, getDoc, setDoc } from '@/lib/store-client'
 
 const ADMIN_EMAILS = ['nirupam@lyzr.ai', 'ani@lyzr.ai', 'vaibhav@lyzr.ai', 'pranamya@lyzr.ai']
 

@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { initializeApp, getApps, cert } from 'firebase-admin/app'
-import { getFirestore as getAdminFirestore } from 'firebase-admin/firestore'
+import { getStoreDb } from '@/lib/store/server'
 
 export const maxDuration = 60
 
@@ -9,15 +8,7 @@ const SA_KEY = (process.env.SA_PRIVATE_KEY || '').replace(/\\n/g, '\n')
 const PROJECT_ID = process.env.GCP_PROJECT_ID || 'abm-agent'
 const MODEL = 'gemini-2.5-flash'
 
-// Firebase Admin for server-side Firestore reads
-function getAdminDb() {
-  if (getApps().length === 0) {
-    initializeApp({
-      credential: cert({ projectId: PROJECT_ID, clientEmail: SA_EMAIL, privateKey: SA_KEY }),
-    })
-  }
-  return getAdminFirestore()
-}
+function getAdminDb() { return getStoreDb() }   // Neon document store (was firebase-admin / Firestore)
 
 async function getToken(): Promise<string> {
   const { GoogleAuth } = await import('google-auth-library')

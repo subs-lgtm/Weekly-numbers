@@ -12,8 +12,8 @@ import {
   where,
   serverTimestamp,
   type Unsubscribe,
-} from 'firebase/firestore'
-import { getDb } from '@/lib/firebase'
+} from '@/lib/store-client'
+import { getDb } from '@/lib/store-client'
 
 export type DeletionRequest = {
   id: string

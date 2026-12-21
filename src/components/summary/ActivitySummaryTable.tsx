@@ -1,8 +1,8 @@
 'use client'
 
 import { useState, useEffect, useCallback, useRef } from 'react'
-import { getDb } from '@/lib/firebase'
-import { collection, doc, onSnapshot, setDoc, serverTimestamp, type Unsubscribe } from 'firebase/firestore'
+import { getDb } from '@/lib/store-client'
+import { collection, doc, onSnapshot, setDoc, serverTimestamp, type Unsubscribe } from '@/lib/store-client'
 import { useAuth } from '@/lib/auth-context'
 import { SECTIONS } from '@/lib/metrics-config'
 

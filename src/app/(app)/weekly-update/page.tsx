@@ -17,8 +17,8 @@ import {
 } from "@/components/ui/select";
 import { useAuth } from "@/lib/auth-context";
 import { toast } from "sonner";
-import { getDb } from "@/lib/firebase";
-import { collection, getDocs } from "firebase/firestore";
+import { getDb } from '@/lib/store-client';
+import { collection, getDocs } from '@/lib/store-client';
 
 type Metric = { id: string; key: string; label: string; section: string };
 
@@ -60,7 +60,7 @@ export default function WeeklyUpdate() {
     const db = getDb();
     const weekKey = format(weekStart, "yyyy-MM-dd");
     try {
-      const { doc: firestoreDoc, setDoc, serverTimestamp } = await import("firebase/firestore");
+      const { doc: firestoreDoc, setDoc, serverTimestamp } = await import('@/lib/store-client');
       // Save metric values to Firestore (same structure as InlineMetricTable)
       for (const [metricId, v] of Object.entries(values)) {
         if (v === "") continue;

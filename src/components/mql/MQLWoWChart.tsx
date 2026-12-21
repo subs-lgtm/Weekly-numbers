@@ -6,8 +6,8 @@ import {
   ResponsiveContainer, Legend, LabelList,
 } from 'recharts'
 import { format, subWeeks, addWeeks } from 'date-fns'
-import { getDb } from '@/lib/firebase'
-import { doc, getDoc } from 'firebase/firestore'
+import { getDb } from '@/lib/store-client'
+import { doc, getDoc } from '@/lib/store-client'
 
 const CARD = 'rounded-[20px] border border-[#D4CBC0] bg-white p-5 shadow-[0_4px_20px_rgba(40,20,10,.07)]'
 const TICK = { fontSize: 11, fill: '#7A6A60' }

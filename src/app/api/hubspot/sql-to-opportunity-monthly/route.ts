@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { getStoreDb } from '@/lib/store/server'
 
 /**
  * GET /api/hubspot/sql-to-opportunity-monthly?months=4&nocache=1
@@ -64,23 +65,8 @@ export const maxDuration = 120
 // (population still growing). The live deal-association check is cheap enough (one batched pass)
 // that it doesn't need its own separate, shorter-TTL tier the way executive-cohorts splits
 // membership/outcome — re-running it on every cache-miss is fine. ---
-let cacheDb: any = null
-function getCacheDb() {
-  if (cacheDb !== undefined && cacheDb !== null) return cacheDb
-  try {
-    const { initializeApp, getApps, cert } = require('firebase-admin/app')
-    const { getFirestore } = require('firebase-admin/firestore')
-    const SA_EMAIL = process.env.SA_CLIENT_EMAIL || ''
-    const SA_KEY = (process.env.SA_PRIVATE_KEY || '').replace(/\\n/g, '\n')
-    const PROJECT_ID = process.env.GCP_PROJECT_ID || 'abm-agent'
-    if (!SA_EMAIL || !SA_KEY) { cacheDb = null; return null }
-    const appName = 'sql-to-opp-cohort-cache'
-    const existing = getApps().find((a: any) => a.name === appName)
-    const app = existing || initializeApp({ credential: cert({ projectId: PROJECT_ID, clientEmail: SA_EMAIL, privateKey: SA_KEY }) }, appName)
-    cacheDb = getFirestore(app)
-    return cacheDb
-  } catch { cacheDb = null; return null }
-}
+// Cache store: the Neon document store (was Firestore via firebase-admin). Returns null (cache skipped) if the database is not configured.
+function getCacheDb(): any { try { return process.env.DATABASE_URL ? getStoreDb() : null } catch { return null } }
 
 async function getCache(period: string, periodClosed: boolean): Promise<any | null> {
   try {

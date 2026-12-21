@@ -1,27 +1,13 @@
 import { NextRequest, NextResponse, after } from 'next/server'
 import { gzipSync, gunzipSync } from 'zlib'
 import { STUDIO_DEALS_PIPELINE_ID, MARKETING_DEAL_SOURCES, STAGE_INFO, resolveChannel } from '@/lib/marketing-opportunities'
+import { getStoreDb } from '@/lib/store/server'
 
 const HUBSPOT_API_BASE = 'https://api.hubapi.com'
 
 // Optional caching via Firebase Admin — fails gracefully if not configured
-let cacheDb: any = null
-function getCacheDb() {
-  if (cacheDb !== undefined && cacheDb !== null) return cacheDb
-  try {
-    const { initializeApp, getApps, cert } = require('firebase-admin/app')
-    const { getFirestore } = require('firebase-admin/firestore')
-    const SA_EMAIL = process.env.SA_CLIENT_EMAIL || ''
-    const SA_KEY = (process.env.SA_PRIVATE_KEY || '').replace(/\\n/g, '\n')
-    const PROJECT_ID = process.env.GCP_PROJECT_ID || 'abm-agent'
-    if (!SA_EMAIL || !SA_KEY) { cacheDb = null; return null }
-    const appName = 'mql-cache'
-    const existing = getApps().find((a: any) => a.name === appName)
-    const app = existing || initializeApp({ credential: cert({ projectId: PROJECT_ID, clientEmail: SA_EMAIL, privateKey: SA_KEY }) }, appName)
-    cacheDb = getFirestore(app)
-    return cacheDb
-  } catch { cacheDb = null; return null }
-}
+// Cache store: the Neon document store (was Firestore via firebase-admin). Returns null (cache skipped) if the database is not configured.
+function getCacheDb(): any { try { return process.env.DATABASE_URL ? getStoreDb() : null } catch { return null } }
 
 // Cache entries are gzip-compressed Buffers. Two separate bugs used to make every mode=all write fail silently
 // (so the Leads page was recomputed from HubSpot on every load, 10-50s per range): (1) the result carries

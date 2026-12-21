@@ -3,8 +3,8 @@
 import { useState, useCallback, useEffect } from 'react'
 import { useWeeklyMetrics } from '@/hooks/useWeeklyMetrics'
 import { useAuth } from '@/lib/auth-context'
-import { getDb } from '@/lib/firebase'
-import { deleteDoc, doc } from 'firebase/firestore'
+import { getDb } from '@/lib/store-client'
+import { deleteDoc, doc } from '@/lib/store-client'
 
 const RATING_KEY = 'domain_rating'
 
