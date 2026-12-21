@@ -7,8 +7,8 @@ import { Plus, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { DomainRatingSlider } from './DomainRatingSlider'
 import { SECTION_MAP } from '@/lib/metrics-config'
-import { getDb } from '@/lib/firebase'
-import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore'
+import { getDb } from '@/lib/store-client'
+import { doc, getDoc, setDoc, serverTimestamp } from '@/lib/store-client'
 import { format, addWeeks } from 'date-fns'
 
 type Props = {

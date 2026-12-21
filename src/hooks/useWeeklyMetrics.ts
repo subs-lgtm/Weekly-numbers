@@ -8,8 +8,8 @@ import {
   setDoc,
   serverTimestamp,
   type Unsubscribe,
-} from 'firebase/firestore'
-import { getDb } from '@/lib/firebase'
+} from '@/lib/store-client'
+import { getDb } from '@/lib/store-client'
 import { format, startOfWeek, subWeeks } from 'date-fns'
 
 export type MetricEntry = {

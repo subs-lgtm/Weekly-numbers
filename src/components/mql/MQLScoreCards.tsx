@@ -4,8 +4,8 @@ import { useState, useEffect } from 'react'
 import { TrendingUp, TrendingDown, Minus, Users, CheckCircle, CalendarCheck, Percent, ArrowRight, CalendarDays, Activity, Target } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { WeekMetrics } from '@/hooks/useWeeklyMetrics'
-import { getDb } from '@/lib/firebase'
-import { doc, getDoc } from 'firebase/firestore'
+import { getDb } from '@/lib/store-client'
+import { doc, getDoc } from '@/lib/store-client'
 import { extractUseCase, classifyUseCase } from '@/lib/use-case-themes'
 
 type Props = {

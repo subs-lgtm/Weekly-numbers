@@ -8,8 +8,8 @@ import {
   setDoc,
   serverTimestamp,
   type Unsubscribe,
-} from 'firebase/firestore'
-import { getDb } from '@/lib/firebase'
+} from '@/lib/store-client'
+import { getDb } from '@/lib/store-client'
 import type { MetricDef } from '@/lib/metrics-config'
 
 function slugify(label: string): string {

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { fetchOpportunityDetails, loadQualifyingDeals, companyCopiedStageIds, resolveChannel, type OpportunityDetail } from '@/lib/marketing-opportunities'
 import { THEMES, NONE, extractUseCase, classifyUseCase } from '@/lib/use-case-themes'
+import { getStoreDb } from '@/lib/store/server'
 
 /**
  * GET /api/hubspot/executive-breakdown?months=3
@@ -31,22 +32,8 @@ const ORIGINAL_SOURCE_LABEL: Record<string, string> = {
   OTHER_CAMPAIGNS: 'Other campaign', AI_REFERRALS: 'AI referral',
 }
 
-let cacheDb: any = null
-function getCacheDb() {
-  if (cacheDb) return cacheDb
-  try {
-    const { initializeApp, getApps, cert } = require('firebase-admin/app')
-    const { getFirestore } = require('firebase-admin/firestore')
-    const SA_EMAIL = process.env.SA_CLIENT_EMAIL || ''
-    const SA_KEY = (process.env.SA_PRIVATE_KEY || '').replace(/\\n/g, '\n')
-    const PROJECT_ID = process.env.GCP_PROJECT_ID || 'abm-agent'
-    if (!SA_EMAIL || !SA_KEY) return null
-    const appName = 'executive-breakdown-cache'
-    const app = getApps().find((a: any) => a.name === appName) || initializeApp({ credential: cert({ projectId: PROJECT_ID, clientEmail: SA_EMAIL, privateKey: SA_KEY }) }, appName)
-    cacheDb = getFirestore(app)
-    return cacheDb
-  } catch { return null }
-}
+// Cache store: the Neon document store (was Firestore via firebase-admin). Returns null (cache skipped) if the database is not configured.
+function getCacheDb(): any { try { return process.env.DATABASE_URL ? getStoreDb() : null } catch { return null } }
 async function getCache(period: string): Promise<any | null> {
   try {
     const db = getCacheDb(); if (!db) return null

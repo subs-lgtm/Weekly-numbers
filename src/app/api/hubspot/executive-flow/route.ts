@@ -32,6 +32,7 @@ import { NextRequest, NextResponse } from 'next/server'
  */
 
 import { classifyOutcomes, resolveChannel, companyCopiedStageIds } from '@/lib/marketing-opportunities'
+import { getStoreDb } from '@/lib/store/server'
 
 const HUBSPOT_API_BASE = 'https://api.hubapi.com'
 
@@ -52,23 +53,8 @@ export const maxDuration = 120
 
 // --- Firestore cache (new collection — kept separate from mql_cache to avoid key collisions
 // between the two features, per the plan) ---
-let cacheDb: any = null
-function getCacheDb() {
-  if (cacheDb !== undefined && cacheDb !== null) return cacheDb
-  try {
-    const { initializeApp, getApps, cert } = require('firebase-admin/app')
-    const { getFirestore } = require('firebase-admin/firestore')
-    const SA_EMAIL = process.env.SA_CLIENT_EMAIL || ''
-    const SA_KEY = (process.env.SA_PRIVATE_KEY || '').replace(/\\n/g, '\n')
-    const PROJECT_ID = process.env.GCP_PROJECT_ID || 'abm-agent'
-    if (!SA_EMAIL || !SA_KEY) { cacheDb = null; return null }
-    const appName = 'executive-flow-cache'
-    const existing = getApps().find((a: any) => a.name === appName)
-    const app = existing || initializeApp({ credential: cert({ projectId: PROJECT_ID, clientEmail: SA_EMAIL, privateKey: SA_KEY }) }, appName)
-    cacheDb = getFirestore(app)
-    return cacheDb
-  } catch { cacheDb = null; return null }
-}
+// Cache store: the Neon document store (was Firestore via firebase-admin). Returns null (cache skipped) if the database is not configured.
+function getCacheDb(): any { try { return process.env.DATABASE_URL ? getStoreDb() : null } catch { return null } }
 
 async function getCached(key: string, end: string): Promise<any | null> {
   try {

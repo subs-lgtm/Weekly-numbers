@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server"
+import { getStoreDb } from "@/lib/store/server"
 
 /**
  * Server-side Firestore admin + session verification for the Channel Scorecard API routes.
@@ -25,9 +26,9 @@ function getAdminApp() {
   return adminApp
 }
 
-export function getAdminDb() {
-  const { getFirestore } = require("firebase-admin/firestore")
-  return getFirestore(getAdminApp())
+export function getAdminDb(): any {
+  // Neon document store (was firebase-admin / Firestore). getAdminApp() below is still used by getSessionUser (ID-token verification) until sign-in moves off Firebase.
+  return getStoreDb()
 }
 
 export type SessionUser = { uid: string; email: string; name: string }

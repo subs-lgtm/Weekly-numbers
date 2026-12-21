@@ -7,11 +7,11 @@ import { WeekSelector } from "@/components/WeekSelector";
 import { weekKey } from "@/hooks/useWeeklyMetrics";
 import { useAuth } from "@/lib/auth-context";
 import { useWeek } from "@/lib/week-context";
-import { getDb } from "@/lib/firebase";
+import { getDb } from '@/lib/store-client';
 import {
   collection, doc, onSnapshot, setDoc, serverTimestamp,
   type Unsubscribe,
-} from "firebase/firestore";
+} from '@/lib/store-client';
 import { Loader2, TrendingUp, TrendingDown, Minus, Pencil, Check, X } from "lucide-react";
 import { HighPriorityLeads } from "@/components/summary/HighPriorityLeads";
 import { OKRSection } from "@/components/summary/OKRSection";

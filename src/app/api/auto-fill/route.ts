@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { initializeApp, getApps, cert } from 'firebase-admin/app'
-import { getFirestore } from 'firebase-admin/firestore'
+import { getStoreDb, type StoreDb } from '@/lib/store/server'
 import { GoogleAuth } from 'google-auth-library'
 
 export const maxDuration = 120
@@ -15,12 +14,7 @@ const GA4_PROP = process.env.GA4_PROPERTY_ID || ''
 const GSC_SITE = process.env.GSC_SITE_URL || ''
 const WP_URL = process.env.WORDPRESS_URL || ''
 
-function getDb() {
-  if (getApps().length === 0) {
-    initializeApp({ credential: cert({ projectId: PROJECT_ID, clientEmail: SA_EMAIL, privateKey: SA_KEY }) })
-  }
-  return getFirestore()
-}
+function getDb() { return getStoreDb() }   // Neon document store (was firebase-admin / Firestore)
 
 async function getGoogleToken(): Promise<string> {
   const auth = new GoogleAuth({
@@ -43,7 +37,7 @@ function weekStart(): string {
   return mon.toISOString().split('T')[0]
 }
 
-async function save(db: FirebaseFirestore.Firestore, week: string, section: string, metrics: Record<string, string>) {
+async function save(db: StoreDb, week: string, section: string, metrics: Record<string, string>) {
   const batch = db.batch()
   for (const [key, value] of Object.entries(metrics)) {
     if (!value && value !== '0') continue

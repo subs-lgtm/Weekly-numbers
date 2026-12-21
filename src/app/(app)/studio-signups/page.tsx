@@ -6,11 +6,11 @@ import { LoadingScreen } from '@/components/LoadingScreen'
 import { useWeeklyMetrics } from '@/hooks/useWeeklyMetrics'
 import { useAuth } from '@/lib/auth-context'
 import { useWeek } from '@/lib/week-context'
-import { getDb } from '@/lib/firebase'
+import { getDb } from '@/lib/store-client'
 import {
   collection, onSnapshot, doc, setDoc, serverTimestamp,
   type Unsubscribe,
-} from 'firebase/firestore'
+} from '@/lib/store-client'
 import { format, startOfWeek, addWeeks, parseISO, isBefore, isAfter, addDays } from 'date-fns'
 import { Users, Target, TrendingUp, Loader2 } from 'lucide-react'
 

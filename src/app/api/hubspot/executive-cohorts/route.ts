@@ -74,23 +74,8 @@ export const maxDuration = 180
 // closed, 1-hour TTL for the current month. Unlike the earlier version, there is no separate
 // "static membership" tier — lifecyclestage is live data and deserves periodic refresh even for
 // old cohorts, exactly like mqls/route.ts already does. ---
-let cacheDb: any = null
-function getCacheDb() {
-  if (cacheDb !== undefined && cacheDb !== null) return cacheDb
-  try {
-    const { initializeApp, getApps, cert } = require('firebase-admin/app')
-    const { getFirestore } = require('firebase-admin/firestore')
-    const SA_EMAIL = process.env.SA_CLIENT_EMAIL || ''
-    const SA_KEY = (process.env.SA_PRIVATE_KEY || '').replace(/\\n/g, '\n')
-    const PROJECT_ID = process.env.GCP_PROJECT_ID || 'abm-agent'
-    if (!SA_EMAIL || !SA_KEY) { cacheDb = null; return null }
-    const appName = 'executive-cohort-cache'
-    const existing = getApps().find((a: any) => a.name === appName)
-    const app = existing || initializeApp({ credential: cert({ projectId: PROJECT_ID, clientEmail: SA_EMAIL, privateKey: SA_KEY }) }, appName)
-    cacheDb = getFirestore(app)
-    return cacheDb
-  } catch { cacheDb = null; return null }
-}
+// Cache store: the Neon document store (was Firestore via firebase-admin). Returns null (cache skipped) if the database is not configured.
+function getCacheDb(): any { try { return process.env.DATABASE_URL ? getStoreDb() : null } catch { return null } }
 
 async function getCache(period: string, periodClosed: boolean): Promise<any | null> {
   try {
@@ -137,6 +122,7 @@ async function searchContacts(apiKey: string, filters: any[], properties: string
 }
 
 import { classifyOutcomes, resolveChannel, companyCopiedStageIds } from '@/lib/marketing-opportunities'
+import { getStoreDb } from '@/lib/store/server'
 
 /** One month's cohort: createdate + Book a Demo (the dashboard's MQL definition), current-stage snapshot. */
 async function fetchCohort(apiKey: string, monthStartMs: number, monthEndMs: number) {
